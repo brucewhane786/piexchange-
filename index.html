@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pi Network - P2P Sale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- ===== स्क्रीन 1: बिक्री का विवरण ===== -->
+        <div id="selling-screen">
+            <header class="header">
+                <!-- नया लोगो -->
+                <img src="bit2me-logo-10-light.svg" alt="Bit2Me Logo">
+            </header>
+            <main class="main-content">
+                <section class="pi-header">
+                    <img class="pi-logo" src="pi_network.jpg" alt="Pi Network Logo">
+                    <h1 class="pi-title">Pi Network</h1>
+                </section>
+                <section class="pi-price-container">
+                    <div class="price-info">
+                        <span class="label">1 Pi Network Price</span>
+                        <span class="price" id="pi-rate"></span>
+                    </div>
+                </section>
+                <div class="form-card">
+                    <section class="form-section">
+                        <label for="selling-amount">You are selling</label>
+                        <div class="input-group">
+                            <input type="number" id="selling-amount" value="50" placeholder="0.00">
+                            <div class="currency-selector static">
+                                <img class="currency-logo" src="pi_network.jpg" alt="Pi Logo">
+                                <span>PI</span>
+                            </div>
+                        </div>
+                        <p id="error-message" class="error-text hidden"></p>
+                    </section>
+                    <section class="form-section">
+                        <label for="getting-amount">You will get (approx.)</label>
+                        <div class="input-group">
+                            <input type="text" id="getting-amount" readonly>
+                            <div class="currency-selector dynamic">
+                                <!-- सिर्फ INR और USDT का विकल्प -->
+                                <select id="currency-selector">
+                                    <option value="INR" selected>🇮🇳 INR</option>
+                                    <option value="USDT"> USDT</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                    <button id="proceed-to-payment-btn" class="sell-button">SELL 50 PI</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- ===== स्क्रीन 2: कन्फर्मेशन (कोई बदलाव नहीं) ===== -->
+        <div id="confirmation-screen" class="hidden">
+             <header class="header">
+                <button id="back-btn" class="back-button">← Back</button>
+                <h3>Confirm Transaction</h3>
+            </header>
+            <main class="main-content">
+                <div class="form-card">
+                    <p class="instruction-text">
+                        1. Copy the address and send exactly 
+                        <strong id="pi-amount-confirm"></strong> 
+                        to it from your wallet.
+                    </p>
+                    <div class="address-box">
+                        <span id="pi-address">GD4CMFLM3XG4YDXM56JG7IJ5IEKW43SDDRD3BEEARPSWSPMZB54K2A27</span>
+                        <button id="copy-btn" class="copy-btn">Copy</button>
+                    </div>
+
+                    <p class="instruction-text">2. Enter your payment details to receive 
+                        <strong id="fiat-amount-confirm"></strong>.
+                    </p>
+                    
+                    <div id="inr-payment-section">
+                        <div class="payment-options">
+                            <label class="payment-option"><input type="radio" name="payment" value="UPI" checked><span>UPI</span></label>
+                            <label class="payment-option"><input type="radio" name="payment" value="Paytm"><span>Paytm</span></label>
+                            <label class="payment-option"><input type="radio" name="payment" value="PhonePe"><span>PhonePe</span></label>
+                            <label class="payment-option"><input type="radio" name="payment" value="GPay"><span>GPay</span></label>
+                        </div>
+                        <div class="form-section">
+                            <label id="payment-id-label" for="payment-id">Enter UPI ID</label>
+                            <div class="input-group"><input type="text" id="payment-id" placeholder="yourname@okhdfcbank"></div>
+                        </div>
+                    </div>
+
+                    <div id="crypto-payment-section" class="hidden">
+                        <div class="form-section">
+                             <label for="usdt-network">Select Network</label>
+                             <div class="input-group">
+                                 <select id="usdt-network">
+                                     <option value="BEP20" selected>BEP-20 (Binance Smart Chain)</option>
+                                     <option value="TRC20">TRC-20 (TRON)</option>
+                                     <option value="ERC20">ERC-20 (Ethereum)</option>
+                                 </select>
+                             </div>
+                        </div>
+                        <div class="form-section">
+                            <label for="usdt-address">Enter USDT Address</label>
+                            <div class="input-group"><input type="text" id="usdt-address" placeholder="0x..."></div>
+                        </div>
+                    
+                </div>
+
+            </div>
+
+            <!-- ===== यहाँ से नया कोड जोड़ा गया है ===== -->
+            <div id="waiting-section" class="hidden">
+                <h2>Waiting for Payment Confirmation</h2>
+                <p class="sub-text">Payment will be sent to the UPI ID below:</p>
+                <div id="waiting-details-display" class="details-display">
+    <!-- यह हिस्सा JavaScript से भरा जाएगा -->
+</div>
+                <p id="waiting-timer" class="timer">05:00</p>
+            </div>
+            <!-- ===== नया कोड यहाँ समाप्त होता है ===== -->
+
+            <button id="final-sell-btn" class="sell-button">I have sent the PI, redirect to wallet</button>
+        </main>
+    </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

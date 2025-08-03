@@ -1,0 +1,157 @@
+/* Google Fonts का उपयोग - Inter फॉन्ट के लिए */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+/* वेरिएबल्स */
+:root {
+    --primary-color: #5347FF;
+    --accent-color: #ff8c00;
+    --error-color: #e53e3e; 
+    --background-color: #f4f7fa;
+    --card-background: #ffffff;
+    --text-primary: #1a202c;
+    --text-secondary: #718096;
+    --border-color: #e2e8f0;
+}
+
+/* बेसिक रीसेट और पेज का स्टाइल */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* मोबाइल कंटेनर */
+.mobile-container {
+    width: 100%;
+    max-width: 390px;
+    background-color: var(--card-background);
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* हेडर */
+.header { display: flex; justify-content: center; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border-color); position: relative; }
+.header img { height: 28px; }
+
+/* मुख्य कंटेंट */
+.main-content { padding: 24px; }
+.pi-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.pi-logo { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+.pi-title { font-size: 28px; font-weight: 700; }
+.pi-price-container { display: flex; justify-content: space-between; align-items: center; background-color: var(--background-color); padding: 16px; border-radius: 12px; margin-bottom: 24px; }
+.price-info { display: flex; flex-direction: column; gap: 4px; }
+.price-info .label { font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+.price-info .price { font-size: 22px; font-weight: 700; }
+.form-card { background-color: var(--card-background); padding: 0; }
+.form-section { margin-bottom: 20px; }
+.form-section:first-child { margin-bottom: 8px; }
+.form-section label { display: block; font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px; }
+.input-group { display: flex; align-items: center; background-color: var(--background-color); border: 1px solid var(--border-color); border-radius: 12px; transition: border-color 0.2s; position: relative; }
+.input-group:focus-within { border-color: var(--primary-color); }
+.input-group.error { border-color: var(--error-color); }
+.input-group input, .input-group select { flex-grow: 1; border: none; background: none; outline: none; font-size: 16px; font-weight: 700; padding: 16px; width: 100%; color: var(--text-primary); appearance: none; -webkit-appearance: none; }
+.input-group input#selling-amount { font-size: 20px; }
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
+.error-text { color: var(--error-color); font-size: 13px; font-weight: 500; margin-top: 8px; }
+.currency-selector { display: flex; align-items: center; gap: 8px; padding: 0 16px; border-left: 1px solid var(--border-color); width: 110px; /* <<<--- यह लाइन जोड़ें */ }
+.currency-selector.static { font-weight: 700; }
+.currency-logo { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+
+/* --- बदलाव यहाँ है --- */
+.currency-selector.dynamic {
+    padding: 0 16px;
+    position: relative;
+   
+    flex-shrink: 0;
+}
+.currency-selector.dynamic select {
+    width: 100%;
+    padding: 0 13px;
+    cursor: pointer;
+    /* नीचे की लाइन हटा दी गई है जो तीर जोड़ रही थी */
+}
+.input-group input#getting-amount {
+    font-size: 20px;
+    font-weight: 700;
+}
+/* --- बदलाव समाप्त --- */
+
+.sell-button { width: 100%; background: var(--accent-color); color: white; border: none; padding: 18px; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; margin-top: 10px; text-align: center; transition: background-color 0.2s, opacity 0.2s; }
+.sell-button:disabled { background-color: #ffc994; cursor: not-allowed; opacity: 0.7; }
+
+/* ===== कन्फर्मेशन स्क्रीन के स्टाइल्स ===== */
+#confirmation-screen .header { justify-content: space-between; }
+#confirmation-screen h3 { font-size: 18px; }
+.back-button { background: none; border: none; font-size: 16px; font-weight: 700; color: var(--primary-color); cursor: pointer; }
+.instruction-text { color: var(--text-secondary); font-size: 15px; line-height: 1.5; margin-bottom: 16px; }
+.address-box { display: flex; justify-content: space-between; align-items: center; background-color: var(--background-color); padding: 12px 16px; border-radius: 12px; margin-bottom: 24px; border: 1px solid var(--border-color); }
+.address-box span { font-family: monospace; font-size: 14px; word-break: break-all; }
+.copy-btn { background-color: var(--primary-color); color: white; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer; }
+.payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.payment-option { background-color: var(--background-color); border: 2px solid var(--border-color); border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.2s; }
+.payment-option input { display: none; }
+.payment-option span { font-weight: 600; }
+label:has(input[type="radio"]:checked) { border-color: var(--primary-color); background-color: #eef2ff; }
+#usdt-network { cursor: pointer; }
+#final-sell-btn { font-size: 16px; }
+/* --- Waiting Section का नया स्टाइल --- */
+#waiting-section {
+    text-align: center;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+#waiting-section h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+#waiting-section .sub-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+#waiting-section .upi-display {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-color);
+    background-color: var(--background-color);
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+#waiting-section .timer {
+#waiting-section .details-display {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-color);
+    background-color: var(--background-color);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    word-break: break-all; /* लंबे एड्रेस के लिए */
+}
+
+#waiting-section .details-display .network-tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: block;
+    margin-top: 4px;
+}
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent-color);
+    font-family: monospace;
+}
